@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Logs, temp, OS junk
+*.log
+tmp/
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Editors
+.vscode/
+.idea/
+
+# Owner's reference kit (kept on disk, not part of the site repo)
+example VIBECODE kit/
