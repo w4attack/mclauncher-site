@@ -27,3 +27,6 @@ test-results/
 
 # Owner's reference kit (kept on disk, not part of the site repo)
 example VIBECODE kit/
+
+# Vercel CLI local link
+.vercel/
