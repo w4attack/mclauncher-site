@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MClauncher — простой лаунчер Minecraft для Windows</title>
+    <meta
+      name="description"
+      content="MClauncher — лёгкий лаунчер Minecraft для Windows: сам скачивает игру и Java, запоминает ник. Без рекламы и лишних кнопок."
+    />
+    <meta name="theme-color" content="#E9EDF1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MClauncher — Minecraft запускается в один клик" />
+    <meta
+      property="og:description"
+      content="Лёгкий лаунчер Minecraft для Windows: сам скачивает игру и Java, запоминает ник. Без рекламы и лишних кнопок."
+    />
+    <meta property="og:url" content="https://w4attack.github.io/mclauncher-site/" />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="cloud cloud--a"></span>
+      <span class="cloud cloud--b"></span>
+      <span class="cloud cloud--c"></span>
+    </div>
+
+    <div class="page">
+      <header class="top shell">
+        <span class="brand">
+          <svg class="brand__mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width="9" height="9" rx="2" class="brand__block--dark" />
+            <rect x="11" y="0" width="9" height="9" rx="2" class="brand__block--sky" />
+            <rect x="0" y="11" width="9" height="9" rx="2" class="brand__block--sky" />
+            <rect x="11" y="11" width="9" height="9" rx="2" class="brand__block--dark" />
+          </svg>
+          <span class="brand__name">MClauncher</span>
+        </span>
+      </header>
+
+      <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__grid shell">
+            <div class="hero__copy">
+            <h1 class="hero__title" id="hero-title">Minecraft запускается в один клик.</h1>
+            <p class="hero__lead">
+              Лёгкий лаунчер для Windows: сам скачивает игру и Java, запоминает ник и ничего не
+              навязывает.
+            </p>
+
+            <div class="hero__actions">
+              <a
+                class="btn btn--download"
+                href="https://github.com/w4attack/MClauncher/releases/latest/download/MClauncher.exe"
+                download
+              >
+                <svg
+                  class="btn__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 4v11" />
+                  <path d="m7 11 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                Скачать для Windows
+              </a>
+              <a
+                class="btn btn--github"
+                href="https://github.com/w4attack/MClauncher/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Релизы на GitHub"
+                title="Релизы на GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                  />
+                </svg>
+              </a>
+            </div>
+            <p class="hero__note">Windows 10 и 11, файл .exe. Бесплатно, без регистрации.</p>
+          </div>
+
+          <div class="hero__visual">
+            <div
+              class="window"
+              role="img"
+              aria-label="Окно лаунчера MClauncher: выбор аккаунта и версии, кнопка «Запустить»"
+            >
+              <div class="window__bar">
+                <span class="window__title">MClauncher</span>
+                <span class="window__controls">
+                  <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                    <path d="M2 6h8" />
+                  </svg>
+                  <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                    <rect x="2" y="2" width="8" height="8" rx="1" />
+                  </svg>
+                  <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                    <path d="m2.5 2.5 7 7m0-7-7 7" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="window__scene">
+                <svg
+                  class="window__hills"
+                  viewBox="0 0 520 344"
+                  preserveAspectRatio="xMidYMax slice"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <g fill="#CDE6EC" opacity=".1">
+                    <rect x="56" y="58" width="46" height="12" />
+                    <rect x="82" y="46" width="28" height="12" />
+                    <rect x="404" y="90" width="50" height="10" />
+                    <rect x="430" y="80" width="26" height="10" />
+                  </g>
+                  <path
+                    fill="#12262B"
+                    opacity=".62"
+                    d="M0 344V250h52v-24h40v12h48v-28h44v18h52v-32h44v14h48v-20h56v14h48v-18h42v10h46V344Z"
+                  />
+                  <path
+                    fill="#0E1F23"
+                    opacity=".82"
+                    d="M0 344V286h64v-22h56v14h48v-26h60v16h52v-24h48v14h56v-18h52v10h44v-12h40V344Z"
+                  />
+                  <path
+                    fill="#0A181B"
+                    d="M0 344V316h88v-14h72v10h84v-14h92v10h86v-12h98V344Z"
+                  />
+                </svg>
+
+                <div class="launcher">
+                  <div class="launcher__field">
+                    <svg
+                      class="launcher__icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="8" r="3.5" />
+                      <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                    <span>Steve</span>
+                    <svg
+                      class="launcher__chevron"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+
+                  <div class="launcher__field">
+                    <span>1.21.4</span>
+                    <svg
+                      class="launcher__chevron"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+
+                  <div class="launcher__checks">
+                    <span class="check">
+                      <span class="check__box"></span>
+                      Отложенный запуск
+                    </span>
+                    <span class="check">
+                      <span class="check__box"></span>
+                      Обновить клиент
+                    </span>
+                  </div>
+
+                  <div class="launcher__play">Запустить</div>
+
+                  <div class="launcher__actions">
+                    <span class="launcher__icon-btn">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5" />
+                        <path d="M12 7.5h.01" />
+                      </svg>
+                    </span>
+                    <span class="launcher__icon-btn">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+                      </svg>
+                    </span>
+                    <span class="launcher__icon-btn">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M20 11a8 8 0 0 0-14.9-3" />
+                        <path d="M4 4v4h4" />
+                        <path d="M4 13a8 8 0 0 0 14.9 3" />
+                        <path d="M20 20v-4h-4" />
+                      </svg>
+                    </span>
+                    <span class="launcher__icon-btn">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="3.2" />
+                        <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="horizon" aria-hidden="true"></div>
+        </section>
+
+        <section class="advantages" aria-label="Преимущества">
+          <ul class="advantages__list shell">
+            <li class="advantage">
+              <h2>Лёгкий</h2>
+              <p>Сделан на Tauri: быстро открывается и почти не занимает память.</p>
+            </li>
+            <li class="advantage">
+              <h2>Без рекламы</h2>
+              <p>Только ник, версия и кнопка «Запустить». Ни баннеров, ни новостей.</p>
+            </li>
+            <li class="advantage">
+              <h2>Сам всё скачает</h2>
+              <p>Игра, файлы и Java — с официальных серверов Mojang. Java ставить вручную не нужно.</p>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__row shell">
+          <span class="footer__name">MClauncher</span>
+          <a
+            class="footer__link"
+            href="https://github.com/w4attack/MClauncher"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
