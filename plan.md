@@ -58,5 +58,27 @@
   - Refs: DoD | Size: S | Parallel-safe: no | Depends on: T-033
   - Done when: stranger can install/build/deploy from README; tag exists; final report
 
+## M3: v1.1 Admin panel (local + Vercel)
+- [x] **T-040** Content model + validation + HTML rendering in `shared/content.ts`; `index.html` switches to content tokens; `content/site.json` optional override
+  - Refs: FR-9, FR-10 | Size: M | Parallel-safe: no | Depends on: v1.0.0
+  - Tests first: validation (valid/invalid/empty/bad URLs/lengths/advantages count), escaping, renderHtml tokens, raw index.html has tokens not hardcoded texts.
+- [x] **T-041** Auth core in `shared/auth.ts` (scrypt hash/verify, HMAC session, expiry, tampering) + tests
+  - Refs: FR-8 | Size: S | Parallel-safe: no | Depends on: T-040
+- [x] **T-042** Pure API router `shared/api.ts` (login/logout/me/content GET/PUT) + tests with in-memory store
+  - Refs: FR-8, FR-9 | Size: M | Parallel-safe: no | Depends on: T-041
+  - Tests: 200/401/422/503/404/405, no write on invalid or anonymous, cookie flags.
+- [x] **T-043** Stores: file store (`content/site.json`) + Vercel Blob store; Vercel adapters in `api/*.ts`; local server `server/local-server.ts` (`npm run admin`, save + rebuild, serve dist/admin, traversal guard)
+  - Refs: FR-10, FR-11 | Size: M | Parallel-safe: no | Depends on: T-042
+  - Tests: file store round-trip, local HTTP login/save/me/logout via fetch against a test server, traversal 400/404.
+- [x] **T-044** Admin UI `public/admin/` (login + editor, mobile/desktop) and public runtime `src/applyDom.ts` + `src/main.ts` live fetch on Vercel
+  - Refs: FR-9 | Size: M | Parallel-safe: no | Depends on: T-042
+  - Tests: admin HTML structure/a11y basics, applyDom tests; browser check local admin at desktop + mobile.
+- [x] **T-045** Generate credentials (`admin` + 16-char password), write local `.env` (git-ignored), update `.env.example` names only
+  - Refs: FR-8, FR-10 | Size: S | Parallel-safe: no | Depends on: T-041
+- [ ] **T-046** Vercel deploy: request token, create project, Blob store connected, env vars set, deploy production, verify `/`, `/admin/`, login, save API
+  - Refs: FR-11 | Size: M | Parallel-safe: no | Depends on: T-044, T-045
+- [ ] **T-047** Security pass + independent review of v1.1; fix findings; final README; tag `v1.1.0`
+  - Refs: DoD | Size: S | Parallel-safe: no | Depends on: T-046
+
 ## Parallel work map
 Not needed (single small project, sequential).

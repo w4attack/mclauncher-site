@@ -76,7 +76,7 @@ Same problem unsolved after 3 DIFFERENT attempts → STOP. Report: problem, what
 - No secrets needed. `.env.example` present for convention.
 - Validate external links; external links use `rel="noopener noreferrer"`.
 - No third-party scripts/analytics/trackers.
-- Mention any new dependency with a one-line reason (keep dependencies minimal: vite, typescript, vitest, jsdom).
+- Mention any new dependency with a one-line reason (site: vite, typescript, vitest, jsdom; admin v1.1: @vercel/blob for online content storage, @vercel/node for function types, @types/node, tsx to run the local TypeScript admin server).
 
 ## Communication
 - Language: Russian with the Owner. Plain words. Decisions → options + recommendation.
@@ -85,3 +85,4 @@ Same problem unsolved after 3 DIFFERENT attempts → STOP. Report: problem, what
 ## Skills index
 - `skills/ui-design/SKILL.md`: design tokens, visual rules and browser check for this site (load before any styling/UI work).
 - `skills/deploy-github-pages/SKILL.md`: GitHub repo creation, Pages workflow and verification steps (load for M2 deploy).
+- `skills/admin-panel/SKILL.md`: admin panel core (content, auth, local server, Vercel functions + Blob); load for any admin/content/credential/Vercel task.

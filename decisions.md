@@ -82,4 +82,23 @@
 - Context: After the static site was finished, the Owner asked for an admin panel with one user and asked the agent to create the login/password. The approved spec explicitly has no backend, no auth and no data storage on a static GitHub Pages site.
 - Options: 1) local-only admin tool on the Owner's PC (Node server on 127.0.0.1, password hash in git-ignored `.env`, edits site content/links and rebuilds) 2) real online admin with serverless backend on Vercel/Cloudflare (needs Owner account/env vars; site hosting may move to Vercel) 3) static "login" page on GitHub Pages — rejected, a password in public files can be bypassed and there is nowhere to save changes.
 - Decision: pending Owner answers in the final report (what to manage, local vs online). No admin code written yet.
-- Status: open
+- Status: superseded by D-012
+
+## D-012 Admin panel: both local and Vercel, one user, texts + links editor
+- Date: 2026-12-31 | Decided by: Owner instructions ("сделай 2 варианта админки, локальную и на версел, хостимся на версел", login `admin`, password 16 complex chars, start with the agent's recommendation) + agent design
+- Context: Owner wants an admin panel for the landing page; site must also be hosted on Vercel. Static GitHub Pages cannot hold a secure login or save data.
+- Architecture: one shared core (`shared/content.ts` content model/validation/escaping/renderHtml; `shared/auth.ts` scrypt password hash + HMAC-SHA256 session cookie; `shared/api.ts` pure router for `/api/login|logout|me|content`). Two run modes:
+  1) Local: `npm run admin` (tsx, Node HTTP server on `127.0.0.1:8791`; 8787 was busy with another project's workerd) serves admin UI + API + `dist/`; saving writes `content/site.json` and runs `npm run build`; creds from git-ignored `.env`.
+  2) Vercel: `api/*.ts` Vercel Functions wrap the same router; content saved in a public Vercel Blob `site-content.json` (SDK `@vercel/blob` v3, `get`/`put`, `addRandomSuffix:false`, `allowOverwrite:true`); public page fetches `/api/content` only when built on Vercel (`data-live-api="true"` from `renderHtml`), otherwise baked content stays.
+- Editable fields: hero title, lead, note, download label, downloadUrl, releasesUrl, repoUrl, 3 advantages (title+text). Validation in `shared/content.ts` (non-empty trimmed text, length limits, https-only URLs without credentials, exactly 3 advantages). HTML-escaped at render; client DOM uses textContent.
+- Auth: single user `admin`; password hash `scrypt$<salt>$<hash>` (random 16-byte salt, 32-byte key); session cookie `mcl_admin` HttpOnly SameSite=Strict Max-Age 8h + Secure on HTTPS, HMAC-SHA256 signed; no server-side sessions; logout clears cookie. Login/password shown once to the Owner in chat per Owner request; only hash/secret in env, never in git.
+- Page template: `index.html` uses `%TITLE%`, `%LEAD%`, `%NOTE%`, `%DOWNLOAD_LABEL%`, `%DOWNLOAD_URL%`, `%RELEASES_URL%`, `%REPO_URL%`, `%ADV1..3_TITLE/TEXT%`, `%LIVE_API%` tokens; `src/config.ts` removed; defaults in `shared/content.ts` (`DEFAULT_CONTENT`), local override `content/site.json`.
+- Rejected: client-side password on static hosting (visible/bypassable, nowhere to save), separate DB services (not needed for one JSON).
+- Consequences / revisit when: multiple admins/roles, media uploads, password reset, or content history are requested; move store to a database then. Login rate limiting is not implemented (shortcut noted in `shared/api.ts`).
+- Status: active
+
+## D-013 New dependencies for admin: @vercel/blob, @vercel/node, @types/node, tsx
+- Date: 2026-12-31 | Decided by: agent
+- Context: Vercel Blob for persistent online content; Vercel function request/response types; Node types for local server/tests; tsx runs the TypeScript local admin server.
+- Reason: minimal set; no web framework, no UI library, no database client.
+- Status: active

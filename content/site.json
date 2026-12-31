@@ -1,0 +1,23 @@
+{
+  "title": "Minecraft запускается в один клик.",
+  "lead": "Лёгкий лаунчер для Windows: сам скачивает игру и Java, запоминает ник и ничего не навязывает.",
+  "note": "Windows 10 и 11, файл .exe. Бесплатно, без регистрации.",
+  "downloadLabel": "Скачать для Windows",
+  "downloadUrl": "https://github.com/w4attack/MClauncher/releases/latest/download/MClauncher.exe",
+  "releasesUrl": "https://github.com/w4attack/MClauncher/releases",
+  "repoUrl": "https://github.com/w4attack/MClauncher",
+  "advantages": [
+    {
+      "title": "Лёгкий",
+      "text": "Сделан на Tauri: быстро открывается и почти не занимает память."
+    },
+    {
+      "title": "Без рекламы",
+      "text": "Только ник, версия и кнопка «Запустить». Ни баннеров, ни новостей."
+    },
+    {
+      "title": "Сам всё скачает",
+      "text": "Игра, файлы и Java — с официальных серверов Mojang. Java ставить вручную не нужно."
+    }
+  ]
+}

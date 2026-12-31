@@ -1,11 +1,14 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import html from '../index.html?raw';
 import css from './styles.css?raw';
 import workflow from '../.github/workflows/pages.yml?raw';
 import viteConfig from '../vite.config.ts?raw';
-import { DOWNLOAD_URL, RELEASES_URL, REPO_URL, applyConfig } from './config';
+import { DEFAULT_CONTENT, renderHtml, type SiteContent } from '../shared/content';
+import { applyContentToDom } from './applyDom';
 
-const doc = (): Document => new DOMParser().parseFromString(applyConfig(html), 'text/html');
+const doc = (content: SiteContent = DEFAULT_CONTENT, liveApi = false): Document =>
+  new DOMParser().parseFromString(renderHtml(html, content, { liveApi }), 'text/html');
 const norm = (value: string | null | undefined): string => (value ?? '').replace(/\s+/g, ' ').trim();
 
 describe('page structure and content (FR-1)', () => {
@@ -33,10 +36,10 @@ describe('page structure and content (FR-1)', () => {
     expect(text).toContain('GitHub');
   });
 
-  it('has no template or placeholder leftovers', () => {
+  it('has no template or placeholder leftovers in the rendered page', () => {
     const d = doc();
-    const text = `${norm(d.body.textContent)} ${html}`;
-    for (const bad of ['TODO', 'Lorem', 'React', 'Vite', 'localhost', 'example.com']) {
+    const text = `${norm(d.body.textContent)} ${renderHtml(html, DEFAULT_CONTENT)}`;
+    for (const bad of ['TODO', 'Lorem', 'React', 'Vite', 'localhost', 'example.com', '%TITLE%', '%DOWNLOAD_URL%']) {
       expect(text).not.toContain(bad);
     }
   });
@@ -60,35 +63,76 @@ describe('page structure and content (FR-1)', () => {
   });
 });
 
+describe('content tokens and config (FR-2, FR-9, FR-10)', () => {
+  it('index.html is a template with content tokens and no hardcoded default content', () => {
+    for (const token of [
+      '%TITLE%',
+      '%LEAD%',
+      '%NOTE%',
+      '%DOWNLOAD_LABEL%',
+      '%DOWNLOAD_URL%',
+      '%RELEASES_URL%',
+      '%REPO_URL%',
+      '%ADV1_TITLE%',
+      '%ADV1_TEXT%',
+      '%ADV2_TITLE%',
+      '%ADV2_TEXT%',
+      '%ADV3_TITLE%',
+      '%ADV3_TEXT%',
+      '%LIVE_API%',
+    ]) {
+      expect(html).toContain(token);
+    }
+    expect(html).not.toContain(DEFAULT_CONTENT.title);
+    expect(html).not.toContain('https://github.com/w4attack/MClauncher');
+    expect(viteConfig).toMatch(/renderHtml/);
+    expect(viteConfig).toMatch(/readLocalContent/);
+    expect(viteConfig).toMatch(/liveApi/);
+  });
+
+  it('default content holds the expected external URLs', () => {
+    expect(DEFAULT_CONTENT.downloadUrl).toBe(
+      'https://github.com/w4attack/MClauncher/releases/latest/download/MClauncher.exe',
+    );
+    expect(DEFAULT_CONTENT.releasesUrl).toBe('https://github.com/w4attack/MClauncher/releases');
+    expect(DEFAULT_CONTENT.repoUrl).toBe('https://github.com/w4attack/MClauncher');
+    expect(DEFAULT_CONTENT.downloadUrl).toMatch(/^https:\/\/github\.com\/w4attack\/MClauncher\/releases\/latest\/download\/.+\.exe$/);
+  });
+
+  it('sets the live-api flag only for Vercel builds', () => {
+    expect(doc(DEFAULT_CONTENT, false).documentElement.getAttribute('data-live-api')).toBe('false');
+    expect(doc(DEFAULT_CONTENT, true).documentElement.getAttribute('data-live-api')).toBe('true');
+  });
+
+  it('renders custom content into the page safely', () => {
+    const custom: SiteContent = {
+      ...DEFAULT_CONTENT,
+      title: '<b>Свой</b> заголовок',
+      downloadLabel: 'Забрать',
+      downloadUrl: 'https://example.org/launcher.exe',
+      advantages: [
+        { title: 'Первое', text: 'Текст 1' },
+        { title: 'Второе', text: 'Текст 2' },
+        { title: 'Третье', text: 'Текст 3' },
+      ],
+    };
+    const d = doc(custom);
+    expect(norm(d.querySelector('h1')?.textContent)).toBe('<b>Свой</b> заголовок');
+    expect(d.querySelectorAll('h1 b')).toHaveLength(0);
+    expect(norm(d.querySelector('.btn__label')?.textContent)).toBe('Забрать');
+    expect(d.querySelector('.btn--download')?.getAttribute('href')).toBe('https://example.org/launcher.exe');
+    expect(norm(d.querySelector('.advantages')?.textContent)).toContain('Первое Текст 1');
+  });
+});
+
 describe('primary download button (FR-2)', () => {
   it('is a plain anchor with the direct .exe URL and the required label', () => {
     const d = doc();
     const btn = d.querySelector<HTMLAnchorElement>('.hero__actions .btn--download');
     expect(btn).not.toBeNull();
     expect(btn!.tagName).toBe('A');
-    expect(btn!.getAttribute('href')).toBe(DOWNLOAD_URL);
-    expect(DOWNLOAD_URL).toMatch(/^https:\/\/github\.com\/w4attack\/MClauncher\/releases\/latest\/download\/.+\.exe$/);
+    expect(btn!.getAttribute('href')).toBe(DEFAULT_CONTENT.downloadUrl);
     expect(norm(btn!.textContent)).toContain('Скачать для Windows');
-  });
-
-  it('config has the expected external URLs', () => {
-    expect(DOWNLOAD_URL).toBe('https://github.com/w4attack/MClauncher/releases/latest/download/MClauncher.exe');
-    expect(RELEASES_URL).toBe('https://github.com/w4attack/MClauncher/releases');
-    expect(REPO_URL).toBe('https://github.com/w4attack/MClauncher');
-  });
-
-  it('reads URLs from src/config.ts at build time (single source of truth)', () => {
-    expect(html).toContain('%DOWNLOAD_URL%');
-    expect(html).toContain('%RELEASES_URL%');
-    expect(html).toContain('%REPO_URL%');
-    expect(html).not.toMatch(/https:\/\/github\.com\/w4attack\/MClauncher/);
-    expect(applyConfig('<a href="%DOWNLOAD_URL%">x</a>')).toBe(`<a href="${DOWNLOAD_URL}">x</a>`);
-    expect(applyConfig('<a href="%RELEASES_URL%">x</a><a href="%REPO_URL%">y</a>')).toBe(
-      `<a href="${RELEASES_URL}">x</a><a href="${REPO_URL}">y</a>`,
-    );
-    expect(applyConfig('<span>%UNKNOWN%</span>')).toBe('<span>%UNKNOWN%</span>');
-    expect(viteConfig).toMatch(/transformIndexHtml/);
-    expect(viteConfig).toMatch(/applyConfig/);
   });
 });
 
@@ -97,7 +141,7 @@ describe('github button and footer link (FR-3)', () => {
     const d = doc();
     const btn = d.querySelector<HTMLAnchorElement>('.hero__actions .btn--github');
     expect(btn).not.toBeNull();
-    expect(btn!.getAttribute('href')).toBe(RELEASES_URL);
+    expect(btn!.getAttribute('href')).toBe(DEFAULT_CONTENT.releasesUrl);
     expect(btn!.getAttribute('aria-label')).toBe('Релизы на GitHub');
     expect(btn!.getAttribute('target')).toBe('_blank');
     expect(btn!.getAttribute('rel') ?? '').toContain('noopener');
@@ -121,7 +165,7 @@ describe('github button and footer link (FR-3)', () => {
     const d = doc();
     const link = d.querySelector<HTMLAnchorElement>('footer a[href]');
     expect(link).not.toBeNull();
-    expect(link!.getAttribute('href')).toBe(REPO_URL);
+    expect(link!.getAttribute('href')).toBe(DEFAULT_CONTENT.repoUrl);
     expect(norm(link!.textContent)).toBe('GitHub');
     expect(link!.getAttribute('target')).toBe('_blank');
     expect(link!.getAttribute('rel') ?? '').toContain('noopener');
@@ -246,7 +290,40 @@ describe('design tokens, motion and accessibility (FR-5)', () => {
   });
 });
 
-describe('build and deployment setup (FR-6)', () => {
+describe('client runtime content application (FR-9)', () => {
+  it('updates texts, links and advantages in the DOM without injecting markup', () => {
+    const d = doc();
+    const custom: SiteContent = {
+      ...DEFAULT_CONTENT,
+      title: '<script>alert(1)</script>',
+      lead: 'Новое описание',
+      note: 'Новая подпись',
+      downloadLabel: 'Новая кнопка',
+      downloadUrl: 'https://example.org/new.exe',
+      releasesUrl: 'https://example.org/releases',
+      repoUrl: 'https://example.org/repo',
+      advantages: [
+        { title: 'A1', text: 'T1' },
+        { title: 'A2', text: 'T2' },
+        { title: 'A3', text: 'T3' },
+      ],
+    };
+    applyContentToDom(d, custom);
+    expect(d.querySelector('#hero-title')?.textContent).toBe('<script>alert(1)</script>');
+    expect(d.querySelectorAll('#hero-title script')).toHaveLength(0);
+    expect(norm(d.querySelector('.hero__lead')?.textContent)).toBe('Новое описание');
+    expect(norm(d.querySelector('.hero__note')?.textContent)).toBe('Новая подпись');
+    expect(norm(d.querySelector('.btn__label')?.textContent)).toBe('Новая кнопка');
+    expect(d.querySelector('.btn--download')?.getAttribute('href')).toBe('https://example.org/new.exe');
+    expect(d.querySelector('.btn--github')?.getAttribute('href')).toBe('https://example.org/releases');
+    expect(d.querySelector('.footer__link')?.getAttribute('href')).toBe('https://example.org/repo');
+    const items = [...d.querySelectorAll('.advantage')];
+    expect(norm(items[0].textContent)).toBe('A1 T1');
+    expect(norm(items[2].textContent)).toBe('A3 T3');
+  });
+});
+
+describe('build and deployment setup (FR-6, FR-11)', () => {
   it('uses a relative base so one build works on GitHub Pages and Vercel', () => {
     expect(viteConfig).toMatch(/base:\s*'\.\/'/);
   });

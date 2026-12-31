@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>MClauncher — админка</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-page">
+      <header class="admin-top">
+        <a class="admin-brand" href="/">
+          <svg class="admin-brand__mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width="9" height="9" rx="2" fill="#222931" />
+            <rect x="11" y="0" width="9" height="9" rx="2" fill="#82B1D2" />
+            <rect x="0" y="11" width="9" height="9" rx="2" fill="#82B1D2" />
+            <rect x="11" y="11" width="9" height="9" rx="2" fill="#222931" />
+          </svg>
+          <span>MClauncher</span>
+          <span class="admin-brand__tag">админка</span>
+        </a>
+      </header>
+
+      <main class="admin-card">
+        <p id="boot" class="admin-message" role="status">Загрузка…</p>
+
+        <section id="login-view" hidden aria-labelledby="login-title">
+          <h1 id="login-title">Вход в админку</h1>
+          <p class="admin-lead">Закрытая часть сайта. Доступ только у администратора.</p>
+          <form id="login-form" novalidate>
+            <label class="admin-field">
+              <span>Логин</span>
+              <input name="user" autocomplete="username" value="admin" required />
+            </label>
+            <label class="admin-field">
+              <span>Пароль</span>
+              <input name="password" type="password" autocomplete="current-password" required />
+            </label>
+            <p id="login-error" class="admin-message admin-message--error" role="alert" hidden></p>
+            <div class="admin-actions">
+              <button type="submit" class="admin-btn admin-btn--primary">Войти</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="editor-view" hidden aria-labelledby="editor-title">
+          <div class="admin-head">
+            <h1 id="editor-title">Редактор сайта</h1>
+            <button type="button" id="logout-btn" class="admin-btn admin-btn--ghost">Выйти</button>
+          </div>
+          <p class="admin-lead">
+            Вы вошли как <strong id="who">admin</strong>. Меняйте тексты и ссылки — после сохранения
+            изменения появятся на сайте.
+          </p>
+
+          <form id="editor-form" novalidate>
+            <fieldset class="admin-group">
+              <legend>Тексты страницы</legend>
+              <label class="admin-field">
+                <span>Заголовок</span>
+                <input name="title" maxlength="120" required />
+              </label>
+              <label class="admin-field">
+                <span>Описание</span>
+                <textarea name="lead" rows="3" maxlength="300" required></textarea>
+              </label>
+              <label class="admin-field">
+                <span>Подпись под кнопками</span>
+                <input name="note" maxlength="240" required />
+              </label>
+              <label class="admin-field">
+                <span>Надпись на кнопке скачивания</span>
+                <input name="downloadLabel" maxlength="40" required />
+              </label>
+            </fieldset>
+
+            <fieldset class="admin-group">
+              <legend>Ссылки</legend>
+              <label class="admin-field">
+                <span>Прямая ссылка на .exe</span>
+                <input name="downloadUrl" type="url" maxlength="500" required />
+              </label>
+              <label class="admin-field">
+                <span>Страница релизов GitHub</span>
+                <input name="releasesUrl" type="url" maxlength="500" required />
+              </label>
+              <label class="admin-field">
+                <span>Репозиторий GitHub</span>
+                <input name="repoUrl" type="url" maxlength="500" required />
+              </label>
+            </fieldset>
+
+            <fieldset class="admin-group">
+              <legend>Преимущества</legend>
+              <fieldset class="admin-adv">
+                <legend>Первое</legend>
+                <label class="admin-field">
+                  <span>Заголовок</span>
+                  <input name="adv1Title" maxlength="60" required />
+                </label>
+                <label class="admin-field">
+                  <span>Текст</span>
+                  <textarea name="adv1Text" rows="2" maxlength="240" required></textarea>
+                </label>
+              </fieldset>
+              <fieldset class="admin-adv">
+                <legend>Второе</legend>
+                <label class="admin-field">
+                  <span>Заголовок</span>
+                  <input name="adv2Title" maxlength="60" required />
+                </label>
+                <label class="admin-field">
+                  <span>Текст</span>
+                  <textarea name="adv2Text" rows="2" maxlength="240" required></textarea>
+                </label>
+              </fieldset>
+              <fieldset class="admin-adv">
+                <legend>Третье</legend>
+                <label class="admin-field">
+                  <span>Заголовок</span>
+                  <input name="adv3Title" maxlength="60" required />
+                </label>
+                <label class="admin-field">
+                  <span>Текст</span>
+                  <textarea name="adv3Text" rows="2" maxlength="240" required></textarea>
+                </label>
+              </fieldset>
+            </fieldset>
+
+            <p id="editor-message" class="admin-message" role="status" aria-live="polite" hidden></p>
+            <div class="admin-actions">
+              <button type="submit" class="admin-btn admin-btn--primary">Сохранить</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="admin.js" defer></script>
+  </body>
+</html>

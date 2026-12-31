@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="ru">
+<html lang="ru" data-live-api="%LIVE_API%">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -49,11 +49,8 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero__grid shell">
             <div class="hero__copy">
-            <h1 class="hero__title" id="hero-title">Minecraft запускается в один клик.</h1>
-            <p class="hero__lead">
-              Лёгкий лаунчер для Windows: сам скачивает игру и Java, запоминает ник и ничего не
-              навязывает.
-            </p>
+            <h1 class="hero__title" id="hero-title">%TITLE%</h1>
+            <p class="hero__lead">%LEAD%</p>
 
             <div class="hero__actions">
               <a
@@ -76,7 +73,7 @@
                   <path d="m7 11 5 5 5-5" />
                   <path d="M5 20h14" />
                 </svg>
-                Скачать для Windows
+                <span class="btn__label">%DOWNLOAD_LABEL%</span>
               </a>
               <a
                 class="btn btn--github"
@@ -93,7 +90,7 @@
                 </svg>
               </a>
             </div>
-            <p class="hero__note">Windows 10 и 11, файл .exe. Бесплатно, без регистрации.</p>
+            <p class="hero__note">%NOTE%</p>
           </div>
 
           <div class="hero__visual">
@@ -285,16 +282,16 @@
         <section class="advantages" aria-label="Преимущества">
           <ul class="advantages__list shell">
             <li class="advantage">
-              <h2>Лёгкий</h2>
-              <p>Сделан на Tauri: быстро открывается и почти не занимает память.</p>
+              <h2>%ADV1_TITLE%</h2>
+              <p>%ADV1_TEXT%</p>
             </li>
             <li class="advantage">
-              <h2>Без рекламы</h2>
-              <p>Только ник, версия и кнопка «Запустить». Ни баннеров, ни новостей.</p>
+              <h2>%ADV2_TITLE%</h2>
+              <p>%ADV2_TEXT%</p>
             </li>
             <li class="advantage">
-              <h2>Сам всё скачает</h2>
-              <p>Игра, файлы и Java — с официальных серверов Mojang. Java ставить вручную не нужно.</p>
+              <h2>%ADV3_TITLE%</h2>
+              <p>%ADV3_TEXT%</p>
             </li>
           </ul>
         </section>
