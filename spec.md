@@ -147,14 +147,14 @@ Each requirement must be testable.
 - Q-3: "Both options" for tech/hosting interpreted as GitHub Pages + Vercel for the same static Vite build (owner: agent; blocking: no; flagged to Owner in the docs summary).
 
 ## 12. Definition of Done (whole project)
-- [ ] All MUST requirements implemented and acceptance criteria covered by passing tests
-- [ ] Full test suite green (`npm test`) and typecheck green (`npm run typecheck`); no skipped tests
-- [ ] Visual check passed (desktop 1280x800 + mobile 390x844): screenshots reviewed, no console errors, no horizontal scroll
-- [ ] Independent review done (fresh agent/chat); findings fixed
-- [ ] README lets a stranger install, build and deploy it
-- [ ] Repo public `w4attack/mclauncher-site`; GitHub Pages live and returns HTTP 200
-- [ ] No secrets in repository; `.env.example` present
-- [ ] Final tag `v1.0.0`
+- [x] All MUST requirements implemented and acceptance criteria covered by passing tests
+- [x] Full test suite green (`npm test`) and typecheck green (`npm run typecheck`); no skipped tests
+- [x] Visual check passed (desktop 1280x800 + mobile 390x844): screenshots reviewed, no console errors, no horizontal scroll
+- [x] Independent review done (fresh agent/chat); findings fixed
+- [x] README lets a stranger install, build and deploy it
+- [x] Repo public `w4attack/mclauncher-site`; GitHub Pages live and returns HTTP 200
+- [x] No secrets in repository; `.env.example` present
+- [x] Final tag `v1.0.0`
 
 ## 13. Glossary
 - Mockup: drawn HTML/CSS illustration of the launcher window (not a real screenshot).

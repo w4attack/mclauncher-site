@@ -54,7 +54,7 @@
 - [x] **T-033** Independent review (fresh sub-agent, `REVIEWER.md` prompt); fix findings as new tasks
   - Refs: DoD | Size: S | Parallel-safe: no | Depends on: T-032
   - Done when: review findings addressed and tests re-run
-- [ ] **T-034** Final README + handover note + tag `v1.0.0`
+- [x] **T-034** Final README + handover note + tag `v1.0.0`
   - Refs: DoD | Size: S | Parallel-safe: no | Depends on: T-033
   - Done when: stranger can install/build/deploy from README; tag exists; final report
 
