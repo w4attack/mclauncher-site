@@ -1,4 +1,4 @@
-﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createBlobStore } from '../shared/store-blob.js';
 import { runVercel } from '../shared/vercel.js';
 

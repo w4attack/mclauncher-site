@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { DEFAULT_CONTENT, type SiteContent } from '../shared/content';
 import { hashPassword } from '../shared/auth';
 import { createFileStore } from '../shared/store-file';
-import { createLocalServer } from './local-server';
+import { createLocalServer, resolvePort } from './local-server';
 
 const PASSWORD = 'test-password-1234';
 const SECRET = 'local-test-secret';
@@ -67,6 +67,22 @@ describe('local admin server', () => {
     const script = await fetch(`${base}/admin/admin.js`);
     expect(script.status).toBe(200);
     expect(script.headers.get('content-type')).toContain('text/javascript');
+  });
+
+  it('redirects /admin to /admin/ so relative assets resolve', async () => {
+    const response = await fetch(`${base}/admin`, { redirect: 'manual' });
+    expect(response.status).toBe(308);
+    expect(response.headers.get('location')).toBe('/admin/');
+  });
+
+  it('falls back to the default admin port when ADMIN_PORT is empty or invalid', () => {
+    expect(resolvePort(undefined)).toBe(8791);
+    expect(resolvePort('')).toBe(8791);
+    expect(resolvePort('  ')).toBe(8791);
+    expect(resolvePort('abc')).toBe(8791);
+    expect(resolvePort('70000')).toBe(8791);
+    expect(resolvePort('8791')).toBe(8791);
+    expect(resolvePort(' 8792 ')).toBe(8792);
   });
 
   it('gives a clear hint when the site is not built yet', async () => {

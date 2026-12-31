@@ -1,4 +1,4 @@
-﻿import { get, put } from '@vercel/blob';
+import { get, put } from '@vercel/blob';
 import type { ContentStore } from './api.js';
 import { validateContent } from './content.js';
 

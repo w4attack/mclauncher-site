@@ -1,4 +1,4 @@
-﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleApi, type AdminEnv, type ContentStore } from './api.js';
 
 export async function runVercel(

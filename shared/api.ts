@@ -1,4 +1,4 @@
-﻿import { DEFAULT_CONTENT, validateContent, type SiteContent } from './content.js';
+import { DEFAULT_CONTENT, validateContent, type SiteContent } from './content.js';
 import {
   clearSessionCookie,
   createSession,

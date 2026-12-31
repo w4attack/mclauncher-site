@@ -1,4 +1,4 @@
-﻿import { exec } from 'node:child_process';
+import { exec } from 'node:child_process';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
@@ -174,7 +174,12 @@ export function createLocalServer(options: LocalServerOptions = {}): Server {
         return;
       }
 
-      if (pathname === '/admin' || pathname === '/admin/') {
+      if (pathname === '/admin') {
+        res.writeHead(308, { location: '/admin/', 'cache-control': 'no-store' });
+        res.end();
+        return;
+      }
+      if (pathname === '/admin/') {
         serveStatic(res, adminDir, '/index.html');
         return;
       }
@@ -194,9 +199,16 @@ export function createLocalServer(options: LocalServerOptions = {}): Server {
   });
 }
 
+export function resolvePort(raw: string | undefined): number {
+  const value = raw?.trim();
+  if (!value) return 8791;
+  const port = Number(value);
+  return Number.isInteger(port) && port > 0 && port < 65536 ? port : 8791;
+}
+
 function start(): void {
   loadEnvFile(join(ROOT, '.env'));
-  const port = Number(process.env.ADMIN_PORT ?? 8791);
+  const port = resolvePort(process.env.ADMIN_PORT);
   const server = createLocalServer({ rootDir: ROOT });
   server.on('error', (error: NodeJS.ErrnoException) => {
     if (error.code === 'EADDRINUSE') {
