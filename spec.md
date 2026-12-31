@@ -2,7 +2,7 @@
 > WHAT we are building. Source of truth. After approval it changes only with the Owner's explicit permission; every change is logged in `decisions.md`.
 
 - Project name: MClauncher website (`mclauncher-site`)
-- Version of this spec: 1.0  | Date: 2026-12-31 | Status: DRAFT
+- Version of this spec: 1.0  | Date: 2026-12-31 | Status: APPROVED (Owner, 2026-12-31)
 
 ## 1. Overview
 A single-page Russian landing website for the MClauncher desktop Minecraft launcher (Windows). It explains in a few words what the launcher is and gives the visitor two actions: download the launcher `.exe` with one big button, or open the GitHub releases page with one small GitHub icon button. The design is soft, calm and minimalist: cool grey palette with a muted sky-blue accent, lots of air, no clutter. The site is static, has no backend and stores no visitor data.

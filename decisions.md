@@ -45,4 +45,12 @@
 - Date: 2026-12-31 | Decided by: agent (default per Owner's language; approved in docs summary)
 - Context: Owner writes Russian; MClauncher UI is Russian-only; landing is for Russian-speaking players.
 - Decision: All visible text in Russian; no i18n; no tracking of any kind; `.env.example` has no variables.
+- Reason: one audience, minimal static site; no data collection avoids privacy/cookie obligations.
+- Status: active
+
+## D-007 Contrast fix: link accent darkened, button text token added
+- Date: 2026-12-31 | Decided by: agent (verified by automated contrast test)
+- Context: `--sky-deep #4E7F9F` failed WCAG AA on `--mist` for normal-size footer link text (ratio ~3.74). Button text needed an explicit token.
+- Decision: `--sky-deep #3E6C8A` (4.9:1 on mist), `--sky-ink #15232B` for text on `--sky #82B1D2` (6.4:1) and on hover `--sky-hover #6FA2C7`; footer link stays 14px/500. The token list in D-002 is superseded for `--sky-deep` only.
+- Reason: AA contrast without changing the soft grey + sky-blue mood.
 - Status: active
