@@ -2,16 +2,16 @@
 
 Single-page landing website for **MClauncher** — a simple dark desktop Minecraft launcher for Windows. Soft grey palette with a muted sky-blue accent, minimalist layout, one big download button and one small GitHub button. Includes a single-user admin panel for editing page texts and links, in two modes: local (on your PC) and online (Vercel).
 
-- Live (GitHub Pages): https://w4attack.github.io/mclauncher-site/
-- Live (Vercel, after v1.1 deploy): see `progress.md` for the exact production URL
+- Live (Vercel, with online admin): https://mclauncher-site.vercel.app/
+- Live (GitHub Pages, static fallback): https://w4attack.github.io/mclauncher-site/
 - Admin (local): http://127.0.0.1:8791/admin/
-- Admin (Vercel): `<vercel-url>/admin/` — login `admin`, password was given to the Owner once in chat (not stored in this repo)
+- Admin (Vercel): https://mclauncher-site.vercel.app/admin/ — login `admin`, password was given to the Owner once in chat (not stored in this repo)
 
 ## Requirements
 - Node.js 24+ and npm 11+ (verified with Node 24.13.1, npm 11.8.0)
 - Windows 10/11 (any OS works for development/deploy)
 - Git 2.52+
-- Vercel CLI via `npx vercel@latest` for deployment (token needed)
+- Vercel CLI via `npx vercel@latest` for manual deployment/env changes (project is linked in `.vercel/`, token never committed)
 
 ## Setup
 1. Open this folder.
@@ -84,7 +84,7 @@ example VIBECODE kit/ Owner's reference kit (git-ignored, not part of the site)
 
 ## Deploy
 - GitHub Pages: push to `main`; the Actions workflow runs tests, builds and deploys https://w4attack.github.io/mclauncher-site/.
-- Vercel: project `mclauncher-site` (production URL in `progress.md`), Vercel Functions in `api/`, env vars listed above, Blob store connected for `BLOB_READ_WRITE_TOKEN`. Redeploy with `npx vercel@latest --prod --yes --token <token>` (never commit the token).
+- Vercel: live at https://mclauncher-site.vercel.app/; project `mclauncher-site`, Vercel Functions in `api/`, env vars listed above set for Production, public Blob store connected for `BLOB_READ_WRITE_TOKEN`. Pushing to `main` auto-deploys via the Vercel Git integration; manual redeploy: `npx vercel@latest --prod --yes --token <token>` (never commit the token). Online content changes appear after a short Blob cache delay (≤60 s).
 
 ## Download link placeholder (important)
 - The main button points to `https://github.com/w4attack/MClauncher/releases/latest/download/MClauncher.exe` (default in `shared/content.ts` / `content/site.json`; editable in the admin panel).

@@ -1,4 +1,4 @@
-﻿# plan.md: Development plan
+# plan.md: Development plan
 > HOW and in WHAT ORDER. Derived from `spec.md`. One task at a time. Size > M must be split.
 > Status legend: [ ] todo | [~] in progress | [x] done | [!] blocked
 
@@ -75,10 +75,12 @@
   - Tests: admin HTML structure/a11y basics, applyDom tests; browser check local admin at desktop + mobile.
 - [x] **T-045** Generate credentials (`admin` + 16-char password), write local `.env` (git-ignored), update `.env.example` names only
   - Refs: FR-8, FR-10 | Size: S | Parallel-safe: no | Depends on: T-041
-- [ ] **T-046** Vercel deploy: request token, create project, Blob store connected, env vars set, deploy production, verify `/`, `/admin/`, login, save API
+- [x] **T-046** Vercel deploy: request token, create project, Blob store connected, env vars set, deploy production, verify `/`, `/admin/`, login, save API
   - Refs: FR-11 | Size: M | Parallel-safe: no | Depends on: T-044, T-045
-- [ ] **T-047** Security pass + independent review of v1.1; fix findings; final README; tag `v1.1.0`
+  - Result: deployed at https://mclauncher-site.vercel.app/ (project `mclauncher-site`, public Blob store connected, env vars set in Production, GitHub auto-deploy works, `/`, `/admin/`, `/api/content`, login/save verified live; ESM `.js` imports fixed in 7624385).
+- [x] **T-047** Security pass + independent review of v1.1; fix findings; final README; tag `v1.1.0`
   - Refs: DoD | Size: S | Parallel-safe: no | Depends on: T-046
+  - Result: security pass clean (no secrets tracked); independent review findings fixed (empty/invalid `ADMIN_PORT` fallback, `/admin` → `/admin/` redirect, UTF-8 BOMs stripped from touched code, `.env.example` port comment); 71 tests green; README updated; tag `v1.1.0`.
 
 ## Parallel work map
 Not needed (single small project, sequential).

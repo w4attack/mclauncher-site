@@ -102,3 +102,10 @@
 - Context: Vercel Blob for persistent online content; Vercel function request/response types; Node types for local server/tests; tsx runs the TypeScript local admin server.
 - Reason: minimal set; no web framework, no UI library, no database client.
 - Status: active
+
+## D-014 Vercel production deploy and v1.1 review fixes
+- Date: 2026-12-31 | Decided by: agent execution (Owner provided Vercel token via secret card; Owner asked for Vercel hosting)
+- Context: Vercel token obtained; project `mclauncher-site` linked, public Blob store connected (`BLOB_READ_WRITE_TOKEN`), env vars `ADMIN_USER`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET` set for Production. First production function failed with `ERR_MODULE_NOT_FOUND` because Vercel Functions run as ESM without bundling the relative TS imports.
+- Decision: relative imports in `api/*.ts` and `shared/*.ts` use explicit `.js` extensions (commit 7624385); Vercel Git integration auto-deploys `main`. Production verified at https://mclauncher-site.vercel.app/ (`/`, `/admin/`, `/api/content`, login, PUT). Review fixes: `ADMIN_PORT` empty/invalid falls back to 8791; local `/admin` redirects 308 to `/admin/`; BOMs stripped; `.env.example` default port comment fixed to 8791. Blob `cacheControlMaxAge: 60` kept (changes visible within ≤60 s).
+- Reason: smallest change that works on Node ESM and Vercel; keeps one codebase for local + online admin.
+- Status: active
