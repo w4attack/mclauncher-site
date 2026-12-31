@@ -1,6 +1,6 @@
-import { get, put } from '@vercel/blob';
-import type { ContentStore } from './api';
-import { validateContent } from './content';
+﻿import { get, put } from '@vercel/blob';
+import type { ContentStore } from './api.js';
+import { validateContent } from './content.js';
 
 const PATHNAME = 'site-content.json';
 

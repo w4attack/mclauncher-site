@@ -1,4 +1,4 @@
-import { DEFAULT_CONTENT, validateContent, type SiteContent } from './content';
+﻿import { DEFAULT_CONTENT, validateContent, type SiteContent } from './content.js';
 import {
   clearSessionCookie,
   createSession,
@@ -6,7 +6,7 @@ import {
   sessionCookie,
   verifyPassword,
   verifySession,
-} from './auth';
+} from './auth.js';
 
 export interface ContentStore {
   get(): Promise<SiteContent | null>;

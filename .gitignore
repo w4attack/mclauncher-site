@@ -30,3 +30,5 @@ example VIBECODE kit/
 
 # Vercel CLI local link
 .vercel/
+.vercel
+.env*
