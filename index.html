@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -15,7 +15,6 @@
       property="og:description"
       content="Лёгкий лаунчер Minecraft для Windows: сам скачивает игру и Java, запоминает ник. Без рекламы и лишних кнопок."
     />
-    <meta property="og:url" content="https://w4attack.github.io/mclauncher-site/" />
     <meta property="og:locale" content="ru_RU" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/styles.css" />
@@ -59,7 +58,7 @@
             <div class="hero__actions">
               <a
                 class="btn btn--download"
-                href="https://github.com/w4attack/MClauncher/releases/latest/download/MClauncher.exe"
+                href="%DOWNLOAD_URL%"
                 download
               >
                 <svg
@@ -81,7 +80,7 @@
               </a>
               <a
                 class="btn btn--github"
-                href="https://github.com/w4attack/MClauncher/releases"
+                href="%RELEASES_URL%"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Релизы на GitHub"
@@ -306,7 +305,7 @@
           <span class="footer__name">MClauncher</span>
           <a
             class="footer__link"
-            href="https://github.com/w4attack/MClauncher"
+            href="%REPO_URL%"
             target="_blank"
             rel="noopener noreferrer"
           >

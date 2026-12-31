@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import html from '../index.html?raw';
 import css from './styles.css?raw';
-import { DOWNLOAD_URL, RELEASES_URL, REPO_URL } from './config';
+import workflow from '../.github/workflows/pages.yml?raw';
+import viteConfig from '../vite.config.ts?raw';
+import { DOWNLOAD_URL, RELEASES_URL, REPO_URL, applyConfig } from './config';
 
-const doc = (): Document => new DOMParser().parseFromString(html, 'text/html');
+const doc = (): Document => new DOMParser().parseFromString(applyConfig(html), 'text/html');
 const norm = (value: string | null | undefined): string => (value ?? '').replace(/\s+/g, ' ').trim();
 
 describe('page structure and content (FR-1)', () => {
@@ -47,6 +49,15 @@ describe('page structure and content (FR-1)', () => {
     expect(d.querySelectorAll('.hero__actions a[href]')).toHaveLength(2);
     expect(d.querySelectorAll('footer a[href]')).toHaveLength(1);
   });
+
+  it('keeps focus order: primary button, github icon, footer link', () => {
+    const d = doc();
+    const links = [...d.querySelectorAll<HTMLAnchorElement>('.page a[href]')];
+    expect(links).toHaveLength(3);
+    expect(links[0].classList.contains('btn--download')).toBe(true);
+    expect(links[1].classList.contains('btn--github')).toBe(true);
+    expect(links[2].classList.contains('footer__link')).toBe(true);
+  });
 });
 
 describe('primary download button (FR-2)', () => {
@@ -65,6 +76,20 @@ describe('primary download button (FR-2)', () => {
     expect(RELEASES_URL).toBe('https://github.com/w4attack/MClauncher/releases');
     expect(REPO_URL).toBe('https://github.com/w4attack/MClauncher');
   });
+
+  it('reads URLs from src/config.ts at build time (single source of truth)', () => {
+    expect(html).toContain('%DOWNLOAD_URL%');
+    expect(html).toContain('%RELEASES_URL%');
+    expect(html).toContain('%REPO_URL%');
+    expect(html).not.toMatch(/https:\/\/github\.com\/w4attack\/MClauncher/);
+    expect(applyConfig('<a href="%DOWNLOAD_URL%">x</a>')).toBe(`<a href="${DOWNLOAD_URL}">x</a>`);
+    expect(applyConfig('<a href="%RELEASES_URL%">x</a><a href="%REPO_URL%">y</a>')).toBe(
+      `<a href="${RELEASES_URL}">x</a><a href="${REPO_URL}">y</a>`,
+    );
+    expect(applyConfig('<span>%UNKNOWN%</span>')).toBe('<span>%UNKNOWN%</span>');
+    expect(viteConfig).toMatch(/transformIndexHtml/);
+    expect(viteConfig).toMatch(/applyConfig/);
+  });
 });
 
 describe('github button and footer link (FR-3)', () => {
@@ -81,6 +106,15 @@ describe('github button and footer link (FR-3)', () => {
     expect(svg).not.toBeNull();
     expect(svg!.getAttribute('aria-hidden')).toBe('true');
     expect(norm(btn!.textContent)).toBe('');
+  });
+
+  it('icon button is an equal-sided square of at least 44px', () => {
+    const rule = css.match(/\.btn--github\s*\{([^}]*)\}/)?.[1] ?? '';
+    const width = rule.match(/width:\s*(\d+)px/)?.[1];
+    const height = rule.match(/height:\s*(\d+)px/)?.[1];
+    expect(width).toBeTruthy();
+    expect(width).toBe(height);
+    expect(Number(width)).toBeGreaterThanOrEqual(44);
   });
 
   it('footer text link points to the launcher repository', () => {
@@ -139,10 +173,12 @@ describe('launcher window mockup (FR-4)', () => {
     expect(icons).toHaveLength(4);
     expect(icons.every((el) => el.classList.contains('launcher__icon-btn'))).toBe(true);
     expect(icons.every((el) => el.tagName === 'SPAN')).toBe(true);
+    const actionsRule = css.match(/\.launcher__actions\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(actionsRule).toMatch(/grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
   });
 });
 
-describe('design tokens and contrast (FR-5)', () => {
+describe('design tokens, motion and accessibility (FR-5)', () => {
   const lum = (hex: string): number => {
     const channels = [1, 3, 5]
       .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -177,7 +213,54 @@ describe('design tokens and contrast (FR-5)', () => {
     expect(contrast(token('--sky-deep'), token('--cloud'))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('disables animations for users who prefer reduced motion', () => {
-    expect(css).toMatch(/prefers-reduced-motion\s*:\s*reduce/);
+  it('uses palette tokens for the buttons and footer link', () => {
+    expect(css).toMatch(/\.btn--download\s*\{[^}]*background:\s*var\(--sky\)/);
+    expect(css).toMatch(/\.btn--download\s*\{[^}]*color:\s*var\(--sky-ink\)/);
+    expect(css).toMatch(/\.btn--download\s*\{[^}]*min-height:\s*56px/);
+    expect(css).toMatch(/\.btn--download\s*\{[^}]*padding:\s*0\s+\d+px/);
+    expect(css).toMatch(/\.footer__link\s*\{[^}]*color:\s*var\(--sky-deep\)/);
+    expect(css).toMatch(/\.btn:focus-visible[^{]*\{[^}]*outline:\s*2px solid var\(--ink\)/);
+    expect(css).toMatch(/\.btn:focus-visible[^{]*\{[^}]*outline-offset:\s*2px/);
+  });
+
+  it('primary button is bigger than the icon button: same height, padded, icon stays 56x56 (AC-2.3)', () => {
+    const dl = css.match(/\.btn--download\s*\{([^}]*)\}/)?.[1] ?? '';
+    const ghRule = css.match(/\.btn--github\s*\{([^}]*)\}/)?.[1] ?? '';
+    const minH = Number(dl.match(/min-height:\s*(\d+)px/)?.[1]);
+    const padX = Number(dl.match(/padding:\s*0\s+(\d+)px/)?.[1]);
+    const ghW = Number(ghRule.match(/width:\s*(\d+)px/)?.[1]);
+    const ghH = Number(ghRule.match(/height:\s*(\d+)px/)?.[1]);
+    expect(minH).toBe(ghH);
+    expect(ghW).toBe(ghH);
+    expect(ghW).toBeGreaterThanOrEqual(44);
+    expect(padX).toBeGreaterThanOrEqual(20);
+  });
+
+  it('animates with JS enabled and turns animations off for prefers-reduced-motion', () => {
+    expect(css).toMatch(/\.js \.window\s*\{[^}]*animation:/);
+    expect(css).toMatch(/\.js \.cloud\s*\{[^}]*animation:/);
+    const block = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)\}\s*$/);
+    expect(block, 'prefers-reduced-motion block must be present at the end of the stylesheet').not.toBeNull();
+    expect(block![1]).toMatch(/animation:\s*none/);
+    expect(block![1]).toMatch(/transition:\s*none/);
+  });
+});
+
+describe('build and deployment setup (FR-6)', () => {
+  it('uses a relative base so one build works on GitHub Pages and Vercel', () => {
+    expect(viteConfig).toMatch(/base:\s*'\.\/'/);
+  });
+
+  it('workflow uses least-privilege permissions, official actions, and runs tests before deploy', () => {
+    expect(workflow).toMatch(/permissions:\s*\n\s*contents:\s*read/);
+    expect(workflow).toMatch(/pages:\s*write/);
+    expect(workflow).toMatch(/id-token:\s*write/);
+    expect(workflow).toMatch(/npm ci/);
+    expect(workflow).toMatch(/npm test/);
+    expect(workflow).toMatch(/npm run build/);
+    const uses = [...workflow.matchAll(/uses:\s*(\S+)/g)].map((m) => m[1]);
+    expect(uses.length).toBeGreaterThan(0);
+    expect(uses.every((u) => u.startsWith('actions/'))).toBe(true);
+    expect(workflow).not.toMatch(/permissions:\s*write-all/);
   });
 });

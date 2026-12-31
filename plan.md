@@ -45,13 +45,13 @@
 - [x] **T-030** Visual run on desktop (1280x800) + mobile (390x844): screenshots, console errors, link check
   - Refs: FR-5, FR-6 | Size: S | Parallel-safe: no | Depends on: T-022
   - Done when: screenshots reviewed, no console errors, no horizontal scroll, 2 buttons visible
-- [ ] **T-031** GitHub: create public repo `w4attack/mclauncher-site`, push `main`, add Pages workflow, verify HTTP 200
+- [x] **T-031** GitHub: create public repo `w4attack/mclauncher-site`, push `main`, add Pages workflow, verify HTTP 200
   - Refs: FR-6 | Size: S | Parallel-safe: no | Depends on: T-030
   - Done when: Actions run green, Pages URL returns HTTP 200
-- [ ] **T-032** Security pass: no secrets, external links `noopener`, no third-party scripts, no debug leftovers
+- [x] **T-032** Security pass: no secrets, external links `noopener`, no third-party scripts, no debug leftovers
   - Refs: FR-6, NFR | Size: S | Parallel-safe: no | Depends on: T-031
   - Done when: dependency/secret grep clean
-- [ ] **T-033** Independent review (fresh sub-agent, `REVIEWER.md` prompt); fix findings as new tasks
+- [x] **T-033** Independent review (fresh sub-agent, `REVIEWER.md` prompt); fix findings as new tasks
   - Refs: DoD | Size: S | Parallel-safe: no | Depends on: T-032
   - Done when: review findings addressed and tests re-run
 - [ ] **T-034** Final README + handover note + tag `v1.0.0`

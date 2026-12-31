@@ -54,3 +54,32 @@
 - Decision: `--sky-deep #3E6C8A` (4.9:1 on mist), `--sky-ink #15232B` for text on `--sky #82B1D2` (6.4:1) and on hover `--sky-hover #6FA2C7`; footer link stays 14px/500. The token list in D-002 is superseded for `--sky-deep` only.
 - Reason: AA contrast without changing the soft grey + sky-blue mood.
 - Status: active
+
+## D-008 URLs injected from `src/config.ts` at build time (single source of truth)
+- Date: 2026-12-31 | Decided by: agent (review finding HIGH #1; follows spec FR-2/§5)
+- Context: Independent review found `src/config.ts` was only read by tests while `index.html` hardcoded the three URLs; editing config did not change the page. Spec requires URLs to live in `src/config.ts`.
+- Options: 1) build-time token replacement in `index.html` via a tiny Vite `transformIndexHtml` plugin + `applyConfig()` in `src/config.ts` (output stays static, works without JS) 2) runtime JS assignment (breaks no-JS links) 3) keep hardcoded URLs and amend spec (rejected)
+- Decision: option 1. `index.html` contains `%DOWNLOAD_URL%`, `%RELEASES_URL%`, `%REPO_URL%`; `applyConfig()` replaces them from the exported constants in dev and build; tests parse the applied HTML and assert the raw HTML has no hardcoded launcher URLs and that `applyConfig` maps tokens correctly. `og:url` removed (was tied to the Pages origin and wrong for Vercel).
+- Reason: one place to change links, static output preserved, documented fix path in spec §9 actually works.
+- Status: active
+
+## D-009 Deploy notes and GitHub push in this environment
+- Date: 2026-12-31 | Decided by: agent (execution detail)
+- Context: plain `git push` hung on credentials; direct PowerShell requests to github.com failed, while `gh` API and github.io worked.
+- Decision: repo `w4attack/mclauncher-site` public, Pages via Actions workflow, URLs injected from `src/config.ts`; pushes use `git -c credential.helper="!gh auth git-credential"` (no global git config changes).
+- Reason: reliable non-interactive push without storing tokens or changing system settings.
+- Status: active
+
+## D-010 Spec amendment: AC-2.3 primary vs icon button size (Owner-approved)
+- Date: 2026-12-31 | Decided by: Owner (answer "меня все устраивает" to the review question) + agent wording
+- Context: AC-2.3 required the primary button to be at least 2x the HEIGHT of the icon button, while §7 and D-003 fix both at 56px height and the icon at 56x56 for a ≥44px touch target. The rendered buttons are 256x56 vs 56x56 (primary 4.6x wider, same height).
+- Decision: AC-2.3 now reads: primary is at least 2x wider and the same height (56px); icon stays a 56x56 square. Test in `src/page.test.ts` asserts the CSS contract; browser check measured 256px vs 56px width and equal 56px height.
+- Reason: matches the Owner's intent ("одна побольше, одна поменьше") and keeps phone tap targets valid.
+- Status: active
+
+## D-011 New request: admin panel with one user (scope change, pending answers)
+- Date: 2026-12-31 | Decided by: Owner request; architecture NOT decided
+- Context: After the static site was finished, the Owner asked for an admin panel with one user and asked the agent to create the login/password. The approved spec explicitly has no backend, no auth and no data storage on a static GitHub Pages site.
+- Options: 1) local-only admin tool on the Owner's PC (Node server on 127.0.0.1, password hash in git-ignored `.env`, edits site content/links and rebuilds) 2) real online admin with serverless backend on Vercel/Cloudflare (needs Owner account/env vars; site hosting may move to Vercel) 3) static "login" page on GitHub Pages — rejected, a password in public files can be bypassed and there is nowhere to save changes.
+- Decision: pending Owner answers in the final report (what to manage, local vs online). No admin code written yet.
+- Status: open

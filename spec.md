@@ -1,4 +1,4 @@
-# spec.md: Specification
+﻿# spec.md: Specification
 > WHAT we are building. Source of truth. After approval it changes only with the Owner's explicit permission; every change is logged in `decisions.md`.
 
 - Project name: MClauncher website (`mclauncher-site`)
@@ -45,7 +45,7 @@ Each requirement must be testable.
 - Acceptance criteria:
   - AC-2.1: Given the page, when the primary button is inspected, then its `href` equals `DOWNLOAD_URL` from `src/config.ts` and its text contains "Скачать для Windows".
   - AC-2.2: Given the page, when the primary button is inspected, then it is an `<a>` element (not a `<button>`), so it works without JavaScript.
-  - AC-2.3: Given the rendered page, when the primary button is compared with the GitHub icon button, then the primary button is visually larger (at least 2x the height of the icon button).
+  - AC-2.3: Given the rendered page, when the primary button is compared with the GitHub icon button, then the primary button is visually larger: at least 2x wider than the icon button and the same height (56px); the icon button stays a 56x56 square (touch target ≥44px). (Amended by Owner 2026-12-31, see decisions.md D-010.)
 
 ### FR-3: GitHub icon button and footer link (MUST)
 - Description: A small square link with the GitHub mark (inline SVG, decorative) placed right next to the primary button; it opens the launcher releases page in a new tab. `RELEASES_URL` in `src/config.ts`, default `https://github.com/w4attack/MClauncher/releases`. Accessible name "Релизы на GitHub". Footer text link "GitHub" opens the repository `https://github.com/w4attack/MClauncher` (`REPO_URL`) in a new tab.
